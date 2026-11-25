@@ -72,7 +72,10 @@ ImHex, Itsycal, Moonlight, Sniffnet and Zed. Add new source-built GUI apps to
 files locally; it must not require compiling those GUI apps.
 
 - `essential-apps`: Chrome, Raycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
-  Raycast starts at login through Home Manager launchd.
+  Home Manager disables Raycast's self-updater and starts the Nix-managed version at
+  login. The aspect uses a Raycast-only override until nixpkgs reaches its version.
+  Avoid activating a generation with Raycast older than the version that last opened
+  its database.
   The native macOS Telegram client remains on Homebrew (nixpkgs has Telegram Desktop).
   ProtonVPN also uses Homebrew: macOS requires its real app in `/Applications`
   to activate network extensions; the Home Manager location fails at runtime.
@@ -145,6 +148,22 @@ updating multiple inputs manually. Both recipes work on silicon and iridium.
 The preflight evaluates paths and queries cache metadata without building
 packages. Keep lockfile updates readable and separate unrelated upgrades from
 configuration changes.
+
+When nixpkgs lags behind a needed Raycast release, refresh the override in
+`modules/aspects/essential-apps.nix`. Resolve the official arm64 download
+redirect and prefetch the exact URL for its hash:
+
+```sh
+raycast_url=$(curl -fsSI -o /dev/null -w '%{redirect_url}' \
+  'https://x.raycast-releases.com/download?platform=macos&architecture=arm64')
+nix store prefetch-file --json "$raycast_url" | jq -r .hash
+```
+
+Update the version, URL, hash, and version comparison together. Build the
+selected Raycast derivation and verify the bundle version and vendor signature.
+For an upstream update, refresh `pkgs/by-name/ra/raycast/package.nix` in a
+separate nixpkgs checkout and follow its contribution process. The Home Manager
+updater preference belongs in this flake.
 
 Den assembles all host and home configurations. Flake-parts assembles the
 per-system outputs, and nixpkgs discovers local packages from

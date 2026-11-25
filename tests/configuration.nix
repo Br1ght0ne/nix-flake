@@ -31,6 +31,9 @@ let
 
   checkHome =
     profile: h:
+    let
+      raycast = lib.findFirst (p: packageName p == "raycast") null h.home.packages;
+    in
     assert h.home.username == "brightone";
     assert h.home.stateVersion == "26.05";
     assert !(h.nixpkgs.config.allowUnfree or false);
@@ -72,6 +75,12 @@ let
       "itsycal"
       "lmstudio"
     ];
+    assert lib.assertMsg (lib.versionAtLeast raycast.version "2.14.0.0")
+      "${profile} must not launch a Raycast older than the database already in use";
+    assert
+      h.launchd.agents.raycast.config.ProgramArguments == [
+        "${raycast}/Applications/Raycast.app/Contents/MacOS/Raycast"
+      ];
     assert expectAbsent profile "packages" (packageNames h) [ "herdr" ];
     assert h.programs.nushell.enable && h.programs.nushell.loadSessionVariables;
     assert h.programs.ripgrep.enable && h.programs.fd.enable;
