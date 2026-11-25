@@ -3,6 +3,11 @@
 After the relevant checks pass, commit your task’s changes locally before
 replying. Keep unrelated changes out of the commit. Ask before pushing.
 
+# One-off tools
+
+If a tool for a one-off investigation is missing, use `nix shell` or `nix run`
+to access it temporarily.
+
 # Sandbox environment
 
 For `claude`, `pi`, and `codex-boxed` launched through `agent-sandbox.nix`, the

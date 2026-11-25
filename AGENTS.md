@@ -120,6 +120,9 @@ to reduce the cask count.
 
 ## Validation and formatting
 
+If a tool for a one-off investigation is missing, use `nix shell` or `nix run`
+to access it temporarily.
+
 After editing Nix files, format them with the flake's pinned formatter via
 `nix fmt`. Do not use an arbitrary `nixfmt` from PATH or a hard-coded Nix store
 path, since its version may differ from the repository's formatter.
