@@ -69,6 +69,7 @@ let
       "monaspace"
       "raycast"
       "proton-pass"
+      "itsycal"
       "lmstudio"
     ];
     assert expectAbsent profile "packages" (packageNames h) [ "herdr" ];

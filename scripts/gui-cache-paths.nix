@@ -29,6 +29,7 @@ sharedApps "silicon"
 ++ map (name: entry name (installedOnSilicon name)) [
   "alt-tab-macos"
   "imhex"
+  "itsycal"
   "moonlight-qt"
   "sniffnet"
 ]

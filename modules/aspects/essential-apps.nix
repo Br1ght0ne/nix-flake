@@ -23,6 +23,7 @@
     home.packages = [
       pkgs.raycast
       pkgs.proton-pass
+      pkgs.itsycal
       self'.packages.thaw
     ];
   };

@@ -67,11 +67,11 @@ For GUI migrations, use upstream binary distributions or verify that the exact
 Darwin output is available on `https://cache.nixos.org` before adopting a
 source-built package. Recheck this when updating nixpkgs; do not assume cache
 availability carries across pins. The cache preflight covers AltTab, Emacs,
-ImHex, Moonlight, Sniffnet and Zed. Add new source-built GUI apps to
+ImHex, Itsycal, Moonlight, Sniffnet and Zed. Add new source-built GUI apps to
 `scripts/gui-cache-paths.nix`. Nix may build small wrappers and configuration
 files locally; it must not require compiling those GUI apps.
 
-- `essential-apps`: Chrome, Raycast, Proton Pass, Thaw, rclone and Syncthing.
+- `essential-apps`: Chrome, Raycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
   Raycast starts at login through Home Manager launchd.
   The native macOS Telegram client remains on Homebrew (nixpkgs has Telegram Desktop).
   ProtonVPN also uses Homebrew: macOS requires its real app in `/Applications`
