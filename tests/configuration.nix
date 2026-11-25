@@ -211,6 +211,7 @@ assert silicon.services.paneru.enable;
 assert !(iridium.services.paneru.enable or false);
 assert silicon.networking.hostName == "silicon";
 assert iridium.networking.hostName == "iridium";
+assert expectPresent "iridium Darwin" "Homebrew casks" (caskNames iridium) [ "granola" ];
 assert expectAbsent "iridium Darwin" "Homebrew casks" (caskNames iridium) [ "heroic" ];
 assert iridium.homebrew.masApps == { };
 assert !(silicon.homebrew.masApps ? Keymapp) && !(silicon.homebrew.masApps ? WhatsApp);
@@ -219,6 +220,7 @@ assert expectAbsent "silicon Darwin" "Homebrew casks" (caskNames silicon) [
   "codexbar"
   "discord"
   "google-chrome"
+  "granola"
   "losslesscut"
   "lunar"
   "obsidian"

@@ -10,6 +10,8 @@
       ])
     ];
 
+    darwin.homebrew.casks = [ "granola" ];
+
     homeManager = { pkgs, self', ... }: {
       home.packages = with pkgs; [
         rustc
