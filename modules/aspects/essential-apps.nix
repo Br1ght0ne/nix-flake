@@ -9,6 +9,7 @@
 
   den.aspects.essential-apps.homeManager =
     {
+      config,
       lib,
       pkgs,
       self',
@@ -28,11 +29,56 @@
               hash = "sha256-LRZjKGRAmAnuho+m2Gv2MWw5Mbiu1X4x7K8Cj3SK7ik=";
             };
           };
+
+      # Backport https://github.com/NixOS/nixpkgs/pull/592443 until it reaches the flake's pin.
+      tinycastVersion = "0.12.15";
+      tinycast =
+        if lib.versionAtLeast pkgs.tinycast.version tinycastVersion then
+          pkgs.tinycast
+        else
+          pkgs.tinycast.overrideAttrs (
+            finalAttrs: previousAttrs: {
+              version = tinycastVersion;
+              src = pkgs.fetchurl {
+                url = "https://github.com/abue-ammar/tinycast/releases/download/v${finalAttrs.version}/Tinycast-Universal-${finalAttrs.version}.dmg";
+                hash = "sha256-Y46e+oJ1U+w4lb+GgKXcRDyUvBq/z8cjtwmN1vVIF24=";
+              };
+
+              sourceRoot = "Tinycast.app";
+              installPhase = ''
+                runHook preInstall
+
+                mkdir -p "$out/Applications/Tinycast.app"
+                cp -R . "$out/Applications/Tinycast.app"
+
+                runHook postInstall
+              '';
+
+              passthru = builtins.removeAttrs (previousAttrs.passthru or { }) [ "updateScript" ];
+              meta = previousAttrs.meta // {
+                description = "Native macOS launcher with hotkeys and clipboard history";
+                license = lib.licenses.agpl3Plus;
+              };
+            }
+          );
     in
     {
       programs.google-chrome.enable = true;
       programs.rclone.enable = true;
       services.syncthing.enable = true;
+
+      # Keep Tinycast's mirror writable and give preferences saved in the app precedence.
+      home.activation.tinycastSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+        lib.hm.generators.mkImpureConfigMerger {
+          inherit pkgs;
+          format = "json";
+          empty = "{}";
+          path = "${config.home.homeDirectory}/.config/tinycast/settings.json";
+          staticSettings = ../_assets/tinycast/settings.json;
+          jqOperation = "$static * $dynamic";
+          mode = "600";
+        }
+      );
 
       # Keep the writable app copy from updating beyond the Nix-managed version.
       home.activation.disableRaycastUpdates =
@@ -51,6 +97,7 @@
       };
       home.packages = [
         raycast
+        tinycast
         pkgs.proton-pass
         pkgs.itsycal
         self'.packages.thaw

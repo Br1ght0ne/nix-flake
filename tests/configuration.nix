@@ -33,6 +33,7 @@ let
     profile: h:
     let
       raycast = lib.findFirst (p: packageName p == "raycast") null h.home.packages;
+      tinycast = lib.findFirst (p: packageName p == "tinycast") null h.home.packages;
     in
     assert h.home.username == "brightone";
     assert h.home.stateVersion == "26.05";
@@ -77,6 +78,9 @@ let
     ];
     assert lib.assertMsg (lib.versionAtLeast raycast.version "2.14.0.0")
       "${profile} must not launch a Raycast older than the database already in use";
+    assert lib.assertMsg (
+      tinycast != null && lib.versionAtLeast tinycast.version "0.12.15"
+    ) "${profile} must include Tinycast 0.12.15 or later";
     assert
       h.launchd.agents.raycast.config.ProgramArguments == [
         "${raycast}/Applications/Raycast.app/Contents/MacOS/Raycast"

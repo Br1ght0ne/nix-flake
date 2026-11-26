@@ -71,9 +71,12 @@ ImHex, Itsycal, Moonlight, Sniffnet and Zed. Add new source-built GUI apps to
 `scripts/gui-cache-paths.nix`. Nix may build small wrappers and configuration
 files locally; it must not require compiling those GUI apps.
 
-- `essential-apps`: Chrome, Raycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
+- `essential-apps`: Chrome, Raycast, Tinycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
   Home Manager disables Raycast's self-updater and starts the Nix-managed version at
-  login. The aspect uses a Raycast-only override until nixpkgs reaches its version.
+  login. The aspect overrides Raycast and Tinycast until nixpkgs reaches their required versions.
+  Home Manager seeds Tinycast's writable `~/.config/tinycast/settings.json` from the
+  repository defaults. Settings saved in the app take precedence on subsequent
+  activations. Enable Settings File sync under Tinycast's Backup settings on each Mac.
   Avoid activating a generation with Raycast older than the version that last opened
   its database.
   The native macOS Telegram client remains on Homebrew (nixpkgs has Telegram Desktop).
