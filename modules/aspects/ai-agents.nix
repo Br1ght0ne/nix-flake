@@ -160,17 +160,23 @@
         exec ${llm.claude-code}/bin/claude "$@"
       '';
 
-      pi = sandbox.mkSandbox {
-        pkg = llm.pi;
-        binName = "pi";
-        outName = "pi";
-        allowedPackages = commonPackages;
-        rwDirs = commonStateDirs ++ [ "$HOME/.pi" ];
-        env = { };
-      };
+      piSandbox =
+        pkg: name:
+        sandbox.mkSandbox {
+          inherit pkg;
+          binName = name;
+          outName = name;
+          allowedPackages = commonPackages;
+          rwDirs = commonStateDirs ++ [ "$HOME/.pi" ];
+          env = { };
+        };
 
       pi-unboxed = pkgs.writeShellScriptBin "pi-unboxed" ''
         exec ${llm.pi}/bin/pi "$@"
+      '';
+
+      pi-bolt-unboxed = pkgs.writeShellScriptBin "pi-bolt-unboxed" ''
+        exec ${self'.packages.pi-bolt}/bin/pi-bolt "$@"
       '';
 
       codex-boxed = sandbox.mkSandbox {
@@ -197,6 +203,8 @@
         codex-boxed
         claude-unboxed
         pi-unboxed
+        (piSandbox self'.packages.pi-bolt "pi-bolt")
+        pi-bolt-unboxed
 
         # orchestration
         pkgs.lmstudio
@@ -255,7 +263,7 @@
       };
       programs.pi-coding-agent = {
         enable = true;
-        package = pi;
+        package = piSandbox llm.pi "pi";
         context = ../_assets/agents/AGENTS.md;
         settings = {
           lastChangelogVersion = "0.75.4";

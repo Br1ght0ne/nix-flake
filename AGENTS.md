@@ -88,7 +88,8 @@ files locally; it must not require compiling those GUI apps.
 - `work-dev`: nixpkgs Rust/Cargo, Node, Bun, Linear, OrbStack, ChatGPT, Slack
   and Gather V2.
 - `ai-agents`: Home Manager Codex, Claude and Pi modules own instructions and
-  settings. Claude/Pi retain their sandboxed packages and unboxed commands.
+  settings. Claude, Pi and Pi-Bolt have sandboxed commands and explicit
+  `-unboxed` variants. Pi and Pi-Bolt share the managed `~/.pi/agent` setup.
   Plain `codex` retains Codex's normal sandbox defaults. Home Manager merges
   model, reasoning, terminal-title, hook and memory preferences into writable
   local config, preserving IDE integration paths, plugin state and project trust.

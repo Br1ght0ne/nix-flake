@@ -109,12 +109,15 @@ let
     assert expectPresent profile "packages" packages [
       "claude"
       "pi"
+      "pi-bolt"
       "claude-unboxed"
       "pi-unboxed"
+      "pi-bolt-unboxed"
       "codex-boxed"
       "codex"
       "thaw"
     ];
+    assert (findPackage "pi-bolt") ? buildSpec;
     assert (findPackage "codex-boxed") ? buildSpec;
     assert !((findPackage "codex") ? buildSpec);
     assert expectAbsent profile "packages" packages [

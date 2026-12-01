@@ -10,7 +10,7 @@ to access it temporarily.
 
 # Sandbox environment
 
-For `claude`, `pi`, and `codex-boxed` launched through `agent-sandbox.nix`, the
+For `claude`, `pi`, `pi-bolt`, and `codex-boxed` launched through `agent-sandbox.nix`, the
 following sandbox instructions apply. `codex-boxed` disables its inner sandbox and
 approval prompts; the outer sandbox enforces access. The `*-unboxed` commands and
 plain `codex` skip the outer sandbox. Plain `codex` keeps Codex's normal permission
@@ -27,7 +27,7 @@ below.
 | `~/dev` | read-write | |
 | `~/.agents` | read-write | shared by all agents |
 | `~/.claude` | read-write | claude only |
-| `~/.pi` | read-write | pi only |
+| `~/.pi` | read-write | Pi and Pi-Bolt |
 | `~/.codex` | read-write | codex only |
 
 ## Tools on PATH
