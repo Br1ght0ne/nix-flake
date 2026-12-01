@@ -65,7 +65,6 @@
         "Negative" = 1378123825;
         "Orb" = 6477840170;
         "Plash" = 1494023538;
-        "Raycast Companion" = 6738274497;
         "The Unarchiver" = 425424353;
         "Velja" = 1607635845;
       };

@@ -71,14 +71,10 @@ ImHex, Itsycal, Moonlight, Sniffnet and Zed. Add new source-built GUI apps to
 `scripts/gui-cache-paths.nix`. Nix may build small wrappers and configuration
 files locally; it must not require compiling those GUI apps.
 
-- `essential-apps`: Chrome, Raycast, Tinycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
-  Home Manager disables Raycast's self-updater and starts the Nix-managed version at
-  login. The aspect overrides Raycast and Tinycast until nixpkgs reaches their required versions.
+- `essential-apps`: Chrome, Tinycast, Proton Pass, Itsycal, Thaw, rclone and Syncthing.
   Home Manager seeds Tinycast's writable `~/.config/tinycast/settings.json` from the
   repository defaults. Settings saved in the app take precedence on subsequent
   activations. Enable Settings File sync under Tinycast's Backup settings on each Mac.
-  Avoid activating a generation with Raycast older than the version that last opened
-  its database.
   The native macOS Telegram client remains on Homebrew (nixpkgs has Telegram Desktop).
   ProtonVPN also uses Homebrew: macOS requires its real app in `/Applications`
   to activate network extensions; the Home Manager location fails at runtime.
@@ -166,7 +162,7 @@ the repository root on either Mac:
    that still need updating, use the official release asset for the existing
    architecture, prefetch its hash with `nix store prefetch-file --json <url>`,
    and update the version, URL, hash and any version-dependent install paths
-   together. Keep Raycast at or above the version that last opened its database.
+   together.
 4. Run the formatting and evaluation checks above, rerun the GUI cache check
    against the final configuration, build changed local packages with
    `nix build .#<package> --no-link`, and build both Darwin systems using the
@@ -177,22 +173,6 @@ For a nixpkgs-only update, use `bash scripts/gui-cache.sh update` (or
 `just update-nixpkgs`). It stages the candidate lockfile and replaces `flake.lock`
 only after every GUI cache lookup passes. For other individual inputs, use
 `nix flake update <input>` and run the same validation against the result.
-
-When nixpkgs lags behind a needed Raycast release, refresh the override in
-`modules/aspects/essential-apps.nix`. Resolve the official arm64 download
-redirect and prefetch the exact URL for its hash:
-
-```sh
-raycast_url=$(curl -fsSI -o /dev/null -w '%{redirect_url}' \
-  'https://x.raycast-releases.com/download?platform=macos&architecture=arm64')
-nix store prefetch-file --json "$raycast_url" | jq -r .hash
-```
-
-Update the version, URL, hash, and version comparison together. Build the
-selected Raycast derivation and verify the bundle version and vendor signature.
-For an upstream update, refresh `pkgs/by-name/ra/raycast/package.nix` in a
-separate nixpkgs checkout and follow its contribution process. The Home Manager
-updater preference belongs in this flake.
 
 Den assembles all host and home configurations. Flake-parts assembles the
 per-system outputs, and nixpkgs discovers local packages from

@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "orca";
-  version = "1.4.280";
+  version = "1.4.285";
 
   src = fetchurl {
     url = "https://github.com/stablyai/orca/releases/download/v${version}/Orca-${version}-arm64-mac.zip";
-    hash = "sha256-9oAzZ1n95xaAQQKo8F57GvjNm3xv77chT5f+PD5wEoQ=";
+    hash = "sha256-QN8WwdcE4X/eOEriEc8EUfzU1UpOmk5IqP6TutIBUtw=";
   };
 
   nativeBuildInputs = [ unzip ];

@@ -32,7 +32,6 @@ let
   checkHome =
     profile: h:
     let
-      raycast = lib.findFirst (p: packageName p == "raycast") null h.home.packages;
       tinycast = lib.findFirst (p: packageName p == "tinycast") null h.home.packages;
     in
     assert h.home.username == "brightone";
@@ -71,21 +70,18 @@ let
       "nerd-fonts-monaspace"
       "just"
       "monaspace"
-      "raycast"
       "proton-pass"
       "itsycal"
       "lmstudio"
     ];
-    assert lib.assertMsg (lib.versionAtLeast raycast.version "2.14.0.0")
-      "${profile} must not launch a Raycast older than the database already in use";
     assert lib.assertMsg (
-      tinycast != null && lib.versionAtLeast tinycast.version "0.12.15"
-    ) "${profile} must include Tinycast 0.12.15 or later";
-    assert
-      h.launchd.agents.raycast.config.ProgramArguments == [
-        "${raycast}/Applications/Raycast.app/Contents/MacOS/Raycast"
-      ];
-    assert expectAbsent profile "packages" (packageNames h) [ "herdr" ];
+      tinycast != null && lib.versionAtLeast tinycast.version "0.17.0"
+    ) "${profile} must include Tinycast 0.17.0 or later";
+    assert !(h.launchd.agents ? raycast);
+    assert expectAbsent profile "packages" (packageNames h) [
+      "herdr"
+      "raycast"
+    ];
     assert h.programs.nushell.enable && h.programs.nushell.loadSessionVariables;
     assert h.programs.ripgrep.enable && h.programs.fd.enable;
     assert h.programs.grep.enable && h.programs.mise.enable;
