@@ -266,7 +266,7 @@
         package = piSandbox llm.pi "pi";
         context = ../_assets/agents/AGENTS.md;
         settings = {
-          lastChangelogVersion = "0.75.4";
+          lastChangelogVersion = "9999.0.0"; # Suppress the startup changelog.
           defaultProvider = "github-copilot";
           defaultModel = "claude-sonnet-4.6";
           defaultThinkingLevel = "high";
