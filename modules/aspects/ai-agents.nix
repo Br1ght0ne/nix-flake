@@ -168,7 +168,8 @@
           outName = name;
           allowedPackages = commonPackages;
           rwDirs = commonStateDirs ++ [ "$HOME/.pi" ];
-          env = { };
+          # Let the terminal handle text copies without pasteboard access.
+          env.PI_CLIPBOARD_OSC52 = "1";
         };
 
       pi-unboxed = pkgs.writeShellScriptBin "pi-unboxed" ''
@@ -267,14 +268,7 @@
         context = ../_assets/agents/AGENTS.md;
         settings = {
           lastChangelogVersion = "9999.0.0"; # Suppress the startup changelog.
-          defaultProvider = "github-copilot";
-          defaultModel = "claude-sonnet-4.6";
           defaultThinkingLevel = "high";
-          enabledModels = [
-            "github-copilot/claude-opus-4.7"
-            "github-copilot/claude-sonnet-4.6"
-            "github-copilot/gpt-5-mini"
-          ];
           skills = [
             "-skills/anthropic-skills/skills/algorithmic-art/SKILL.md"
             "-skills/anthropic-skills/skills/brand-guidelines/SKILL.md"

@@ -63,7 +63,7 @@ let
     assert h.programs.claude-code.settings.defaultMode == "bypassPermissions";
     assert h.programs.pi-coding-agent.enable;
     assert h.programs.pi-coding-agent.package ? buildSpec;
-    assert h.programs.pi-coding-agent.settings.defaultProvider == "github-copilot";
+    assert !(h.programs.pi-coding-agent.settings ? enabledModels);
     assert h.programs.ghostty.enable;
     assert builtins.elem "Monaspace Neon" h.programs.ghostty.settings.font-family;
     assert expectPresent profile "packages" (packageNames h) [
