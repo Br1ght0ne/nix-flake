@@ -146,14 +146,36 @@ Aspects allow specific unfree packages with Den's `unfree` battery. Gather V2
 is allowed by name in the package outputs that provide it to the work profile.
 Local packages can be built without `NIXPKGS_ALLOW_UNFREE` or `--impure`.
 
-Keep existing pins unless an update is requested. Run `just update-nixpkgs` to
-stage a nixpkgs-only update. It checks the exact `aarch64-darwin` GUI outputs on
-`https://cache.nixos.org` and replaces `flake.lock` only after every lookup
-passes. Run `just check-gui-cache` to check the current pin, including after
-updating multiple inputs manually. Both recipes work on silicon and iridium.
-The preflight evaluates paths and queries cache metadata without building
-packages. Keep lockfile updates readable and separate unrelated upgrades from
-configuration changes.
+## Updating dependencies
+
+Keep existing pins unless an update is requested. For a full update, work from
+the repository root on either Mac:
+
+1. Run `nix flake update` to refresh all flake inputs. Review `git diff -- flake.lock`
+   and check upstream release notes for changes that affect the configuration.
+2. Run `bash scripts/gui-cache.sh check` (or `just check-gui-cache`) against the
+   updated lockfile. The script checks the exact `aarch64-darwin` GUI outputs on
+   `https://cache.nixos.org` without building packages. If an output is missing,
+   resolve the pin or wait for the substitute before accepting the update.
+3. Check upstream releases for Raycast and Tinycast in
+   `modules/aspects/essential-apps.nix` and for Thaw, Orca, Gather V2 and
+   Cataclysm-DDA experimental in `packages/`. Compare the target releases with
+   the versions in the updated nixpkgs pin where applicable. Drop temporary
+   overrides once nixpkgs provides a suitable version and packaging. For pins
+   that still need updating, use the official release asset for the existing
+   architecture, prefetch its hash with `nix store prefetch-file --json <url>`,
+   and update the version, URL, hash and any version-dependent install paths
+   together. Keep Raycast at or above the version that last opened its database.
+4. Run the formatting and evaluation checks above, rerun the GUI cache check
+   against the final configuration, build changed local packages with
+   `nix build .#<package> --no-link`, and build both Darwin systems using the
+   commands in **Build and apply**. Review the diff and commit the validated
+   changes locally. Keep unrelated configuration changes separate.
+
+For a nixpkgs-only update, use `bash scripts/gui-cache.sh update` (or
+`just update-nixpkgs`). It stages the candidate lockfile and replaces `flake.lock`
+only after every GUI cache lookup passes. For other individual inputs, use
+`nix flake update <input>` and run the same validation against the result.
 
 When nixpkgs lags behind a needed Raycast release, refresh the override in
 `modules/aspects/essential-apps.nix`. Resolve the official arm64 download
