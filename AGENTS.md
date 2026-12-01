@@ -157,10 +157,11 @@ the repository root on either Mac:
    updated lockfile. The script checks the exact `aarch64-darwin` GUI outputs on
    `https://cache.nixos.org` without building packages. If an output is missing,
    resolve the pin or wait for the substitute before accepting the update.
-3. Check upstream releases for Raycast and Tinycast in
-   `modules/aspects/essential-apps.nix` and for Thaw, Orca, Gather V2 and
-   Cataclysm-DDA experimental in `packages/`. Compare the target releases with
-   the versions in the updated nixpkgs pin where applicable. Drop temporary
+3. Look under `modules/aspects/` for package `overrideAttrs` calls that replace
+   `version` or `src`, often behind a `versionAtLeast` check. Look in
+   `packages/*/package.nix` for pinned versions or release timestamps paired
+   with a fixed source hash. Check those packages' upstream releases and compare
+   them with the versions in the updated nixpkgs pin where applicable. Drop temporary
    overrides once nixpkgs provides a suitable version and packaging. For pins
    that still need updating, use the official release asset for the existing
    architecture, prefetch its hash with `nix store prefetch-file --json <url>`,
