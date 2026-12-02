@@ -86,7 +86,6 @@
         aria2.enable = true;
         bat.enable = true;
         bottom.enable = true;
-        broot.enable = true;
         eza.enable = true;
         fd.enable = true;
         gpg.enable = true;
